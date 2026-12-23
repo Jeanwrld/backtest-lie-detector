@@ -15,6 +15,7 @@ CASES = {
 }
 
 st.set_page_config(page_title="Is your backtest lying?", layout="wide")
+st.html("<style>.block-container {padding-top: 3rem;}</style>")
 st.title("Is your backtest lying?")
 st.write(
     "We replay a strategy one day at a time with the future hidden. "
@@ -24,7 +25,7 @@ st.write(
 left, right = st.columns([1, 2], gap="large")
 with left:
     fn = CASES[st.radio("Pick a strategy", list(CASES))]
-    st.code(inspect.getsource(fn), language="python")
+    st.code(inspect.getsource(fn), language="python", wrap_lines=True)
     upload = st.file_uploader("Try your own prices (CSV with date and close)", type="csv")
 
 try:
@@ -53,6 +54,8 @@ with right:
     st.line_chart(
         pd.DataFrame({"Backtest claims": claimed, "Replayed": honest}),
         color=["#e8590c", "#1c7ed6"],
+        height=320,
+        y_label="Value of 1 invested",
     )
     st.dataframe(report, hide_index=True)
     if not upload:
